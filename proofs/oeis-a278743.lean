@@ -615,7 +615,7 @@ theorem spend_lowest {B : ℕ} (hB : 3 ≤ B)
       omega
     · by_cases hip : i = p
       · subst i
-        simp only [if_neg hpne, if_pos rfl, Nat.add_zero, Nat.zero_add]
+        simp [hpne]
         change 0 < B-1 - digit B (pre B r) p at room
         omega
       · simpa [hir, hip] using digitBound (pre B r) i
