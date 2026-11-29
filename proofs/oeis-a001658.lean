@@ -21,15 +21,11 @@ termination_by k d => k + d
 theorem col_zero (k : ℕ) : col k 0 = 1 := by
   cases k <;> rw [col]
 
-theorem col_step (k d : ℕ) :
-    col (k + 1) (d + 1) = Nat.fib (k + 2) * col (k + 1) d + Nat.fib d * col k (d + 1) := by
-  rw [col]
-
 theorem col_one (d : ℕ) : col 1 d = Nat.fib (d + 1) := by
   induction d with
   | zero => simp [col_zero]
   | succ d ih =>
-    rw [col_step 0, ih, Nat.fib_add_two (n := d)]
+    rw [col, ih, Nat.fib_add_two (n := d)]
     simp [col, add_comm]
 
 def segment : ℕ → ℕ → ℕ
@@ -55,7 +51,7 @@ theorem segment_eq (k d : ℕ) : segment k 0 * col k d = segment k d := by
       simp only [Nat.zero_add] at hseg
       change segment (k + 1) 0 * col (k + 1) d =
         Nat.fib (d + 1) * segment k (d+1) at ihd
-      rw [col_step, segment_right k (d+1),
+      rw [col, segment_right k (d+1),
         show d + 1 + k + 1 = d + (k + 1) + 1 by omega, Nat.fib_add d (k+1)]
       linear_combination Nat.fib (k+2) * ihd + Nat.fib d * Nat.fib (k+1) * ih (d+1) +
         Nat.fib d * col k (d+1) * hseg
@@ -137,30 +133,17 @@ theorem expand (row : ℕ → ℕ → ℕ)
   intro i hi
   have hi₃ := (Finset.mem_Icc.mp hi).1
   rw [show n-5-i = n-i-5 by omega, weighted _ _ (step 5 i (by decide) (by omega))]
-  apply congrArg₂ Nat.add
-  · rfl
-  apply Finset.sum_congr rfl
-  intro j hj
-  have hj₃ := (Finset.mem_Icc.mp hj).1
-  rw [weighted _ _ (step 4 j (by decide) (by omega))]
-  apply congrArg₂ Nat.add
-  · simp only [Nat.mul_assoc]
-  apply Finset.sum_congr rfl
-  intro k hk
-  have hk₃ := (Finset.mem_Icc.mp hk).1
-  rw [weighted _ _ (step 3 k (by decide) (by omega))]
-  apply congrArg₂ Nat.add
-  · simp only [Nat.mul_assoc]
-  apply Finset.sum_congr rfl
-  intro l hl
-  have hl₃ := (Finset.mem_Icc.mp hl).1
-  rw [weighted _ _ (step 2 l (by decide) (by omega))]
-  apply congrArg₂ Nat.add
-  · simp only [Nat.mul_assoc]
-  apply Finset.sum_congr rfl
+  iterate 3
+    refine congrArg₂ Nat.add (by simp only [Nat.mul_assoc]) (Finset.sum_congr rfl ?_)
+    intro t ht
+    have := (Finset.mem_Icc.mp ht).1
+    first
+    | rw [weighted _ _ (step 4 t (by decide) (by omega))]
+    | rw [weighted _ _ (step 3 t (by decide) (by omega))]
+    | rw [weighted _ _ (step 2 t (by decide) (by omega))]
+  refine congrArg₂ Nat.add (by simp only [Nat.mul_assoc]) (Finset.sum_congr rfl ?_)
   intro m hm
-  have hm₃ := (Finset.mem_Icc.mp hm).1
-  rw [one m (by omega)]
+  rw [one m (by have := (Finset.mem_Icc.mp hm).1; omega)]
   simp only [Nat.mul_assoc]
 
 end FibnomExpansion
@@ -175,7 +158,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a001658.main := by
     · intro k s hk hs
       obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
       obtain ⟨d, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : s ≠ 0)
-      simpa [row] using Fibnom.col_step j d
+      simp [row, Fibnom.col]
   · intro s hs
     obtain ⟨d,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : s ≠ 0)
     exact Fibnom.col_one d
