@@ -50,33 +50,19 @@ lemma key (N D G : PowerSeries ℚ)
   have e3 : (C 3 : PowerSeries ℚ) = 3 := map_ofNat C 3
   have e6 : (C 6 : PowerSeries ℚ) = 6 := map_ofNat C 6
   have e9 : (C 9 : PowerSeries ℚ) = 9 := map_ofNat C 9
-  have d3 : derivative ℚ (3 : PowerSeries ℚ) = 0 := by rw [← e3]; exact derivative_C
-  have d6 : derivative ℚ (6 : PowerSeries ℚ) = 0 := by rw [← e6]; exact derivative_C
+  have d3 : derivative ℚ (3 : PowerSeries ℚ) = 0 := by rw [← e3]; rw [derivative_C]
+  have d6 : derivative ℚ (6 : PowerSeries ℚ) = 0 := by rw [← e6]; rw [derivative_C]
   rw [e3, e6] at hN hG
-  have hN2 : derivative ℚ (derivative ℚ N) =
-      9 * derivative ℚ N + N + 6 * (X * derivative ℚ (derivative ℚ N)) := by
-    have e := congrArg (derivative ℚ) hN
-    simp only [map_add, Derivation.leibniz, derivative_X, smul_eq_mul, hD, d3, d6] at e
-    linear_combination e
-  have hG2 : derivative ℚ (derivative ℚ G) =
-      9 * derivative ℚ G + 6 * (X * derivative ℚ (derivative ℚ G)) := by
-    have e := congrArg (derivative ℚ) hG
-    simp only [map_add, Derivation.leibniz, derivative_X, smul_eq_mul, d3, d6] at e
-    linear_combination e
-  have hZ1 : derivative ℚ (G * D) = G * N + D * derivative ℚ G := by
-    simp only [Derivation.leibniz, smul_eq_mul, hD]
-  have hZ2 : derivative ℚ (derivative ℚ (G * D)) =
-      G * derivative ℚ N + 2 * (N * derivative ℚ G) + D * derivative ℚ (derivative ℚ G) := by
-    rw [hZ1]
-    simp only [map_add, Derivation.leibniz, smul_eq_mul, hD]
-    ring
-  have hV : N - G * D = 0 := by
-    apply ode_unique
-    · rw [map_sub, map_sub, hZ2, hZ1, e9, e6]
-      linear_combination hN2 - G * hN - 2 * N * hG - D * hG2
-    · rw [map_sub, h0, sub_self]
-    · rw [map_sub, h1, sub_self]
-  exact sub_eq_zero.mp hV
+  have dhN := congrArg (derivative ℚ) hN
+  have dhG := congrArg (derivative ℚ) hG
+  simp only [map_add, Derivation.leibniz, derivative_X, smul_eq_mul, hD, d3, d6] at dhN dhG
+  apply sub_eq_zero.mp
+  apply ode_unique
+  · rw [e9, e6]
+    simp only [map_sub, map_add, Derivation.leibniz, smul_eq_mul, hD]
+    linear_combination dhN - G * hN - 2 * N * hG - D * dhG
+  · rw [map_sub, h0, sub_self]
+  · rw [map_sub, h1, sub_self]
 
 end A001518Aux
 
