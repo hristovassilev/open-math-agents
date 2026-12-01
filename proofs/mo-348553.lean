@@ -31,7 +31,7 @@ private theorem mode (n : ℕ) (x : ℝ) (hx : 0 ≤ x) : mass x n ≤ mass n n 
     have hn : 0 < (n : ℝ) := by dsimp [n]; positivity
     have h : x / n ≤ Real.exp (x / n - 1) := by linarith [Real.add_one_le_exp (x / n - 1)]
     have hp := pow_le_pow_left₀ (div_nonneg hx hn.le) h n
-    rw [div_pow, ← Real.exp_natCast_mul, show (n : ℝ) * (x / n - 1) = x - n by field_simp,
+    rw [div_pow, ← Real.exp_nat_mul, show (n : ℝ) * (x / n - 1) = x - n by field_simp,
       Real.exp_sub] at hp
     have hcross := (div_le_div_iff₀ (pow_pos hn n) (Real.exp_pos _)).mp hp
     change mass x n ≤ mass n n
