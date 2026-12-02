@@ -1,0 +1,3 @@
+'SepticRationalQuadratics.no_proper_common_orbit_size' depends on axioms: [propext, Quot.sound]
+'SepticRationalQuadratics.large_proper_block' depends on axioms: [propext]
+'SepticRationalQuadratics.orbit_in_one_block' depends on axioms: [propext]

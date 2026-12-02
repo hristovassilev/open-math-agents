@@ -1,0 +1,4 @@
+signed ordered-root fiber 251 (1, 151, 231) [3, 107, 111, 120, 203, 225, 235]
+chart 0 degree 9 matrix (1506, 715) rank 715 cokernel 0
+chart 1 degree 9 matrix (3354, 2002) rank 1858 cokernel 144
+separating linear form [205, 123, 196, 76, 7] squarefree degree 144 cycle type [28, 29, 87]

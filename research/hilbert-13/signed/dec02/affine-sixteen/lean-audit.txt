@@ -1,0 +1,7 @@
+'SepticAffine.incidenceCode' depends on axioms: [propext]
+'SepticAffine.allComplementsTest' depends on axioms: [propext]
+'SepticAffine.relationsHoldLinearly' depends on axioms: [propext]
+'SepticAffine.fiberCertificate' depends on axioms: [propext, Quot.sound]
+'SepticAffine.whereBranch' depends on axioms: [propext, Quot.sound]
+'SepticAffine.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SepticAffine.residueIdentity' depends on axioms: [propext]

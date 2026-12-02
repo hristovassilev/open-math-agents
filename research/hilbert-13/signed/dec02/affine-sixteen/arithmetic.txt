@@ -1,0 +1,7 @@
+roots modulo 251: [25, 52, 129, 168, 198, 200, 232]
+signed line sums: [12, 147, 147, 100, 32, 69, 7, 176, 189, 14, 146, 19, 233, 120, 95]
+three indices, signed shifts over Z: (0, 3, 4) [12, 100, 32]
+selected Jacobian rows, determinant: [[210, 209, 239], [85, 6, 18], [63, 235, 218]] 69
+square-class exponent masks restricting to the identity: [15685, 23784, 14256]
+primal code words: [0, 14256, 23784, 27480, 23430, 15685, 26307, 27702, 14891, 22045, 25005, 20851, 12510, 3483, 2805, 1902]
+dual code words: [0, 28512, 47568, 54960, 46860, 31370, 52614, 55404, 29782, 44090, 50010, 41702, 25020, 6966, 5610, 3804]

@@ -1,0 +1,3 @@
+'HilbertPreparation.last_helper_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPreparation.point_preparation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertPreparation.point_preparation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
