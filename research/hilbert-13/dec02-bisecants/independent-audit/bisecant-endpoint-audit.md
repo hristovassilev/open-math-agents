@@ -1,0 +1,32 @@
+# Independent audit of the 72 bisecants and their 144 endpoints
+
+2 December 2026. Assume the intrinsic degree-72 separable bisecant scheme and its symmetric monodromy in the companion note. Here the 144 endpoints form a single cover with geometric monodromy the full wreath product (C₂)⁷² ⋊ S₇₂. Even the field splitting all 72 directions leaves 72 independent quadratic square classes to split their endpoint pairs.
+
+## Descent and normalization
+
+Over the unsigned coefficient field the algebra F[T]/f carries the permutation trace form. Its universal original root x determines a direction quadric in P(xᵖᵉʳᵖ/⟨x⟩), taken inside the trace-zero vector space. A line is a bisecant when the residual quadratic cut out on it by the third moment divides the fourth moment. This definition is invariant under all permutations and under changing the representative or scaling the direction. Each unsigned rational direction over E has an E-vector lift because the ambient projective space is that of an E-vector space. The auxiliary ruling and its elimination coordinate need only be used to count the intrinsic directions. A generic linear ratio over the unsigned field is a primitive separating coordinate on a finite separable scheme of this size.
+
+In coordinates of the companion paper A,B,C give the residual quadratic, and D=p₄(x)≠0. Away from A=0 the two remainder equations are exactly divisibility. When A=0 the first is −DB³, so all extra intersections satisfy A=B=0. The four transverse base points have C a unit. Solving the second remainder locally for A gives A=B²/C+O(B³), and the first then gives DB³+O(B⁴). This explains their intersection multiplicity three. The remaining scheme of degree 84−4·3=72 is reduced by the specialization certificate.
+
+For an explicit finite example take the first frame, s=232, v=305 over F₃₃₇. The residual coefficients are A=2,B=169,C=2. The roots 9 and 75 give the two ordered vectors (34,177,55,11,149,101,147) and (141,51,330,119,12,280,78). Both have seven distinct entries and their power sums through degree four vanish. The other rational direction in this sample, s=163,v=8, has nonsquare discriminant 22. In characteristic zero a nonzero four-moment vector has at least five distinct nonzero entries by Vandermonde using their positive multiplicities. At least three are simple since there are seven entries. Newton's identities leave the characteristic polynomial Z⁷+aZ²+bZ+c. If c≠0, scale by a seventh root of c to reduce to two inputs. When c=0, use its degree-six complementary factor Z⁶+aZ+b, with at most two coefficients already. A simple nonzero chosen root z₀ gives a linear gcd of f(T) and the polynomial representing the transformed element minus z₀.
+
+## Pair-swap calculation
+
+In the signed-cycle notation a minus sign records a block cycle on which the return permutation exchanges its two endpoints. Four directly computed examples in the same orientation give the following lists.
+
+| Ordered input | Signed block cycle lengths | Sign of block permutation | Sign on all endpoints |
+|---|---|---:|---:|
+| 68,90,285,308,146,161,290 | 1−, 1+, 70− | − | + |
+| 302,283,260,246,22,238,334 | 2+, 33−, 37− | − | + |
+| 195,185,201,324,43,100,300 | 1−, 1+, 3+, 16+, 20+, 31+ | + | − |
+| 252,94,75,309,84,213,321 | 1−, 4+, 30−, 37+ | + | + |
+
+Here is a verification independent of direct arithmetic in the individual direction fields. For a parameter s, form the eleven shifted coefficient rows of the two remainder polynomials in v of degrees seven and six. Retain the ten columns for powers v¹¹ through v². Appending successively the v and constant columns gives two determinants U(s),V(s), the signed coefficients of the first subresultant up to a common projective scalar. At a simple common root their relation is Uv+V=0, by cofactor expansion. Their degrees in s are at most 5·7+6·6=71. Direct finite interpolation reconstructs each with two extra value checks. The verifier confirms U invertible modulo the squarefree degree-72 eliminant Q(s), so v=−V/U. Substitute into the residual discriminant Δ=B²−4AC, homogenizing the degree-four expression with U⁴. The result is a unit modulo Q. For each irreducible factor q of Q the Legendre character of Res(q, U⁴Δ) is the sign of the endpoint exchange on the corresponding cycle, by the finite-field norm formula. The factor U⁴ is a square everywhere.
+
+Let Γ be the arithmetic group in characteristic 337 and N the geometric group. Both project onto S₇₂ from the preceding proof. A lift of the first Frobenius element to its 70th power fixes all blocks, interchanges both endpoints on the 70-cycle and fixes all endpoints on the two fixed blocks. Its bit vector therefore has 70 ones. Conjugating by a lift of a transposition that interchanges a one and a zero, and multiplying, gives a weight-two flip. All its conjugates generate the even-weight kernel. The geometric group contains this kernel too: its projection is S₇₂ and the commutator of the even-weight space with S₇₂ is the entire even-weight space. For example (eᵢ+eⱼ)+(eⱼ+eₖ)=eᵢ+eₖ is obtained by conjugating one weight-two flip and taking a difference.
+
+The two sign characters are the parity of the block permutation and parity of the number of endpoint exchanges. All degree-one Frobenius elements have the same image modulo N. Differences of the three character pairs (−,+),(+,−),(+,+) span C₂², so the geometric group surjects onto this quotient as well. If its kernel in the pair flips were precisely the even-weight space, the endpoint sign would factor through S₇₂. The only such characters are the trivial character and the ordinary sign, both incompatible with the rank-two character image. Hence the kernel contains the full space of pair flips. Together with the projection, N is the full wreath product.
+
+The finite étale open for directions and endpoints is nonempty at 337 (the checked discriminants are units). The geometric good-specialization argument used in the 72-direction note transfers the full group to characteristic zero. Normalizing the product of the original roots is at most a cyclic degree-seven extension and the wreath product's abelianization has exponent two. The block structure is intrinsic over the unsigned coefficient field, giving the same upper and lower group bound there.
+
+Run `python3 check-pair-swaps.py` with SymPy. The residual numeric example and this calculation concern the 72 directions of this construction. Whether such a direction can be selected by allowed two-input operations remains open.
