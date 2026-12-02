@@ -1,0 +1,8 @@
+input [68, 90, 285, 308, 146, 161, 290] degree and multiplicities 84 = 3*4 + 72 residual cycles (1, 1, 70) endpoint-double-test gcd degree 0
+input [302, 283, 260, 246, 22, 238, 334] degree and multiplicities 84 = 3*4 + 72 residual cycles (2, 33, 37) endpoint-double-test gcd degree 0
+input [109, 198, 48, 264, 84, 122, 186] degree and multiplicities 84 = 3*4 + 72 residual cycles (1, 1, 5, 9, 56) endpoint-double-test gcd degree 0
+input [195, 185, 201, 324, 43, 100, 300] degree and multiplicities 84 = 3*4 + 72 residual cycles (1, 1, 3, 16, 20, 31) endpoint-double-test gcd degree 0
+input [157, 139, 303, 5, 106, 131, 170] degree and multiplicities 84 = 3*4 + 72 residual cycles (1, 4, 7, 12, 20, 28) endpoint-double-test gcd degree 0
+rational bisecant 163 8 residual quadratic 282 285 334 quadratic character 336
+rational bisecant 232 305 residual quadratic 2 169 2 quadratic character 1
+common subset sizes [0, 72] signs [0, 1] contains prime 37 via second row
