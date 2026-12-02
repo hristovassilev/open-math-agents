@@ -1,0 +1,2 @@
+'liu_septic_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liu_all_septic_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]

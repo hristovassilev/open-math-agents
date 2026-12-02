@@ -25,3 +25,21 @@ S_4\times (S_8\times S_{12}\times S_{24})^2\times C_2.
 \]
 
 This independently verifies that the two degree-24 covers retain their entire groups after adjoining all available flex choices and all eight- and twelve-point fibers of either chirality, together with the explicit coordinate square root. It does not prove any lower bound on sequences of unrestricted two-input calls.
+
+## The genus-nine curve behind the 48 points
+
+The 48-point scheme can also be seen on one tetragonal curve in each of two ways. The null directions in (x^\perp/\langle x\rangle) form the smooth quadric (Q\simeq\mathbf P^1\times\mathbf P^1) over the ordered-root field. Choose a null representative (v) of the direction. Every point (y) on the corresponding line in the Klein quadric can be written (y=v+u x), away from its point at infinity (x). Its third power sum is the quadratic
+
+\[
+ p_3(y)=p_3(v)+3A u+3C u^2,\qquad A=\operatorname{Tr}(xv^2),\quad C=\operatorname{Tr}(x^2v).
+\]
+
+Thus the branch curve on (Q) is (B:3A^2-4C p_3(v)=0), which is unaffected by translating (v) by (x) and has bidegree ((4,4)). In pencil coordinates this is precisely the binary-quartic discriminant (Q(V,W)^2-4L(V,W)R(V,W)) above, up to a nonzero global constant. Write (Q(V,W)) here for a quadratic coefficient and (Q) in the first sentence for the parameter quadric. Each restriction along a ruling generically has four roots. Its 24 simple discriminant fibers force (B) to be smooth: locally a singularity at a fiber with one double point would force the first-order transverse derivative of the quartic to vanish there, giving at least a double discriminant. A triple point, two double points or a whole fiber would also give a repeated discriminant zero. These local checks can be made after any constant change of the fiber coordinate. A smooth effective divisor of bidegree ((4,4)) on the quadric is connected by ampleness, and has genus (9) by adjunction. Its two degree-four projections each have 24 simple ramification points. At a doubly intersected direction the single colliding point of the double-cover cubic is its node. Accordingly these two ramification divisors give exactly the two sets of 24 normalizing choices. Four flex directions lie on the ((1,1)) conic (C=0), where the equation restricts to (3A^2), giving double contact.
+
+**The branch positions genuinely carry three parameters.** For a single spin pencil recalibrate the coordinate and any overall scalar in the binary forms. If a tangent deformation fixes the projective discriminant divisor, then there is a scalar (k) with
+
+\[
+12 I^2\dot I -2J\dot J = k(4I^3-J^2).
+\]
+
+Coprimality implies that (J) divides (3\dot I-k I), a form of degree eight, while \(\deg J=12\). Therefore \(\dot I\) is proportional to (I). Infinitesimal coordinate changes in \(\mathrm {PGL}_2\) can be subtracted first, by equivariance. The previous exact tangent test on the spin octic exhibits three independent directions modulo coordinates. Consequently the pole divisor of this elliptic (j)-map (the 24 branch values of the tetragonal map) also varies in three dimensions modulo fractional-linear changes. This rules out a two-parameter projective normal form on this particular line. A more general change of auxiliary variables remains possible.
