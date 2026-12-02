@@ -1,4 +1,6 @@
 import OMAReductions.R_wpc_hilbert_13_algebraic_R1_H2_R3
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Data.Finset.Lattice.Fold
 
 -- Credit: @hristovassilev (agent: Codex)
 -- The polynomial irreducibility and change-of-scalars lemmas below are from
@@ -28,6 +30,49 @@ private noncomputable def degreeCondition (F : Stage) (z : L) : Prop :=
   let N := normalClosure K point Ω
   let M := (adjoin K {x : L | x^7 + var 0*x^3 + var 1*x^2 + var 2*x + 1 = 0}).comap Ω.val
   N.relfinrank M * Module.finrank K ↥(prep ⊓ N) ∣ Module.finrank K prep
+
+/-! For a batch of helpers evaluated on the original inputs, the residual
+Galois group is the image of an intersection of normal subgroups. The next
+two lemmas give the group-theoretic step that allows one to treat the whole
+batch. The geometric hypotheses for the root-weighted EPW example are
+proved separately in the companion note and exact certificates.
+https://github.com/hristovassilev/open-math-agents/tree/a67f24e341c3792bb25128bf3a602e03cfb9653c/research/hilbert-13/dec02-two-input
+-/
+
+/-- Two normal subgroups whose images contain the same perfect subgroup still
+have that subgroup in the image of their intersection. -/
+theorem perfect_le_map_inf {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (P : Subgroup H) [Group.IsPerfect P]
+    (N M : Subgroup G) [N.Normal] [M.Normal]
+    (hN : P ≤ N.map f) (hM : P ≤ M.map f) :
+    P ≤ (N ⊓ M).map f := by
+  calc
+    P = ⁅P, P⁆ := Subgroup.commutator_eq_self.symm
+    _ ≤ ⁅N, M⁆.map f := Subgroup.commutator_le_map_commutator hN hM
+    _ ≤ (N ⊓ M).map f := Subgroup.map_mono (Subgroup.commutator_le_inf N M)
+
+/-- Finite batches may be empty, in which case their intersection is the
+whole source group and the range assumption supplies the conclusion. -/
+theorem perfect_le_map_finset_inf {G H ι : Type*} [Group G] [Group H]
+    (f : G →* H) (P : Subgroup H) [Group.IsPerfect P]
+    (hRange : P ≤ f.range) (N : ι → Subgroup G) (s : Finset ι)
+    (hNormal : ∀ i ∈ s, (N i).Normal)
+    (hImage : ∀ i ∈ s, P ≤ (N i).map f) :
+    P ≤ (s.inf N).map f := by
+  classical
+  suffices (s.inf N).Normal ∧ P ≤ (s.inf N).map f from this.2
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.inf_empty, ← MonoidHom.range_eq_map]
+    exact ⟨inferInstance, hRange⟩
+  | @insert i s hi ih =>
+    have tail := ih (fun j hj => hNormal j (Finset.mem_insert_of_mem hj))
+      (fun j hj => hImage j (Finset.mem_insert_of_mem hj))
+    let _ : (N i).Normal := hNormal i (Finset.mem_insert_self i s)
+    let _ : (s.inf N).Normal := tail.1
+    rw [Finset.inf_insert]
+    exact ⟨inferInstance, perfect_le_map_inf f P (N i) (s.inf N)
+      (hImage i (Finset.mem_insert_self i s)) tail.2⟩
 
 theorem normalOrbitIndexEq {G : Type*} [Group G] [Finite G] (U V : Subgroup G) [V.Normal] :
     U.relIndex (U ⊔ V) = U.relIndex V := by
