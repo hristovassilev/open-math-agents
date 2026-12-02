@@ -1,0 +1,4 @@
+'Hilbert13.HurwitzSeven.hurwitz_planes' depends on axioms: [propext]
+'Hilbert13.HurwitzSeven.shift_preserves_both' depends on axioms: [propext]
+'Hilbert13.HurwitzSeven.even_witness' depends on axioms: [propext]
+'Hilbert13.HurwitzSeven.admissible_count' depends on axioms: [propext]

@@ -27,3 +27,7 @@ The generic collision criterion and its application to the exact septic were ver
 We checked related GitHub formalizations and the septic formula displayed in the January 2026 working paper cited by the platform. At (a,b,c) = (0,210,0) all branch choices in that formula fail the polynomial equation. [GitHub sources](github.md) · [Counterexample](checks/liu-formula-check.md) · [Lean check](checks/LiuSepticCheck.lean)
 
 Three exact finite-field calculations show that the specific 120 quintic choices have full symmetric group, even after adjoining all seven original roots. Their selection by general two-input algebraic functions is open. A separate good-reduction computation proves that the associated genus-nine curve has absolutely simple Jacobian. [Septic change of variable and group certificate](lines/quintic-monodromy.md) · [Genus-nine certificate](genus-nine/absolute-simplicity.md)
+
+## Minimum degree for a trace normalization
+
+A written argument bounds the degree of any field supplying a trace normalization directly after signing the septic. It must be even and at least 12. An exact computation also shows that the entire quintic normalization curve varies in three parameters. Arbitrary nested calls remain open. [Arguments, finite Lean certificate and reproducible computations](small-degree/README.md)
