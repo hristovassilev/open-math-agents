@@ -31,3 +31,7 @@ Three exact finite-field calculations show that the specific 120 quintic choices
 ## Minimum degree for a trace normalization
 
 A written argument bounds the degree of any field supplying a trace normalization directly after signing the septic. It must be even and at least 12. An exact computation also shows that the entire quintic normalization curve varies in three parameters. Arbitrary nested calls remain open. [Arguments, finite Lean certificate and reproducible computations](small-degree/README.md)
+
+## Preprocessing an entire coefficient
+
+Even granting every algebraic function of the coefficient a, an independent batch of two-input calls and a solvable tail cannot give a septic root. A weighted projective model treats arbitrary ramification at infinity. The argument is written, with a separate Lean-checked trace-plane lemma and exact calculations for the spin-octic. Fully adaptive towers remain open. [Written proof](small-degree/one-coefficient.md) · [Supporting results](small-degree/README.md)
