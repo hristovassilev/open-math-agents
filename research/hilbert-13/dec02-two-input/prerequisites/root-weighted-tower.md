@@ -1,0 +1,17 @@
+# What a preparation tower must contain to select one of the 900 points
+
+2 December 2026
+
+Fix either signed model and the divisor defined by the actual input roots. Assume the geometric monodromy computation in the companion note, which gives the alternating or symmetric group on its 900 candidates. The following consequences hold for arbitrary finite separable preparations, including successive choices with algebraically dependent inputs.
+
+**Claim.** In any tower that obtains a candidate, there is a first step at which the residual group ceases to contain the natural alternating group. Its relative degree is at least 900. The normal closure of that single step over its immediate base contains the entire residual joint splitting field of the 900 candidates. If its relative degree is below 404,550, that same step already defines a candidate, and its relative degree is a multiple of 900. At relative degree 404,550 one can reduce the group by choosing an unordered pair without defining either point.
+
+**Proof.** Immediately before the first such step write the field as F, the residual splitting field as M, and the next field as E. Write G=Gal(M/F), H=Gal(ME/E) viewed in G by restriction, and A for the alternating group. The fixed field of H in M is M∩E. Consequently [G:H]=[M∩E:F] divides [E:F]. Since H does not contain A, its normal core in G is trivial. Indeed A is simple and its centralizer in the natural symmetric group is trivial, so every nontrivial normal subgroup of either possible G contains A. The conjugates of M∩E therefore generate M over F. These conjugates all lie in the normal closure of E/F. A tower that defines a candidate must reach such a step because its residual group fixes the candidate.
+
+Set J=H∩A. Then [A:J] ≤ [G:H]. The minimal index of a proper subgroup of A is at least 900. An action on fewer than 900 cosets would inject A into a symmetric group of order at most 899!, contradicting |A|=900!/2. A point field realizes degree 900.
+
+Now assume [E:F] < 900·899/2. The small-index subgroup theorem of Dixon–Mortimer, applied in A with r=2, gives J containing a natural point stabilizer A₈₉₉. The even balanced-partition alternative has index ½·binom(900,450), well above the threshold, and the exceptional degrees are at most nine. A natural point stabilizer is maximal because the natural action of A is doubly transitive. Thus J is exactly that stabilizer and has a unique fixed point. As J is normal in H, H fixes this point as well, so its coordinates belong to E. Its field over F has degree 900. At the threshold, choose the fixed field of the setwise stabilizer of a pair in G. Its degree is binom(900,2) and its group fixes no letter. The even double transpositions in the stabilizer interchange the two marked letters and allow all remaining letters to move. This also proves sharpness.
+
+**Consequence for two-input methods.** An arbitrary number of steps of relative degrees below 900 cannot select a point of this divisor. Steps of arbitrary degree with solvable normal closures also cannot be the first step that loses A. These restrictions apply to this particular selection. The definition of a two-input algebraic operation permits high-degree nonsolvable choices. Whether a suitable operation exists for the generic septic remains open.
+
+**Reference.** J. D. Dixon and B. Mortimer, *Permutation Groups*, Theorem 5.2A. A statement with the alternatives used above appears in D. Kielak, Theorem 3.8, [available here](https://people.maths.ox.ac.uk/kielak/habilitation.pdf#page=90).

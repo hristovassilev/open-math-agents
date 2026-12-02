@@ -1,0 +1,6 @@
+485 samples [(0, 375), (1, 166), (2, 966), (3, 757), (4, 548), (5, 339), (6, 130), (7, 930)] polynomial 800 375
+root 977
+coordinate-fourth polynomial 36 4 independence determinant 799
+488 samples [(0, 315), (1, 673), (2, 22), (3, 380), (4, 738), (5, 87), (6, 445), (7, 803)] polynomial 358 315
+root 684
+coordinate-fourth polynomial 228 452 independence determinant 195

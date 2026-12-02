@@ -1,0 +1,2 @@
+485 t 412 pairing with second derivative 638 twice Fourier product 864 four-by-four minors [371, 220, 1000, 999, 375] root product 717
+488 t 966 pairing with second derivative 929 twice Fourier product 60 four-by-four minors [240, 126, 764, 895, 946] root product 968
